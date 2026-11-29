@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Award, CalendarPlus, ChevronLeft, ChevronRight, FileText, Flame, Link2, Paperclip, Trash2 } from "lucide-react";
+import { Award, CalendarPlus, ChevronLeft, ChevronRight, FileText, Flame, Link2, Paperclip, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -102,19 +102,42 @@ function Rewards({ given, streak, celebrate, studentId }: { given: number; strea
   const next = nextMilestone(given);
   const prev = reached[reached.length - 1] ?? 0;
   const [party, setParty] = useState<number | null>(null);
+  const [dismissing, setDismissing] = useState(false);
+
+  // Fade the celebration out smoothly, then remove it from the screen.
+  useEffect(() => {
+    if (party === null || !dismissing) return;
+    const t = setTimeout(() => {
+      setParty(null);
+      setDismissing(false);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [party, dismissing]);
+
+  // Auto-dismiss 5s after the badge appears. The timer lives in its own effect
+  // keyed on the badge itself, so it survives re-renders of the page data.
+  useEffect(() => {
+    if (party === null || dismissing) return;
+    localStorage.setItem(`fasten-milestone-${studentId}`, String(party));
+    const t = setTimeout(() => setDismissing(true), 5000);
+    return () => clearTimeout(t);
+  }, [party, studentId, dismissing]);
+
   useEffect(() => {
     if (!celebrate || reached.length === 0) return;
     const key = `fasten-milestone-${studentId}`;
     const seen = Number(localStorage.getItem(key) ?? "0");
     const top = reached[reached.length - 1]!;
     if (top > seen) {
-      localStorage.setItem(key, String(top));
+      setDismissing(false);
       setParty(top);
-      const t = setTimeout(() => setParty(null), 3200);
-      return () => clearTimeout(t);
     }
     return undefined;
   }, [celebrate, reached.length, studentId]);
+
+  function dismiss() {
+    if (party !== null && !dismissing) setDismissing(true);
+  }
 
   return (
     <div className="grid gap-4 md:grid-cols-[1fr_1fr_1.4fr]">
@@ -150,14 +173,27 @@ function Rewards({ given, streak, celebrate, studentId }: { given: number; strea
           })}
         </div>
       </div>
-      {party && (
-        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center" role="status">
-          <div className="absolute inset-x-0 top-1/4 flex justify-center gap-6">
+      {party !== null && (
+        <div
+          className={cn("fixed inset-0 z-50 flex items-center justify-center bg-background/40", dismissing && "animate-fade-out")}
+          role="status"
+          aria-live="polite"
+          onClick={dismiss}
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-1/4 flex justify-center gap-6">
             {Array.from({ length: 14 }).map((_, i) => (
               <span key={i} className={cn("animate-confetti block size-2 rounded-sm", i % 2 ? "bg-primary" : "bg-terracotta")} style={{ animationDelay: `${(i % 7) * 0.08}s` }} />
             ))}
           </div>
-          <div className="animate-pop card-soft px-10 py-8 text-center">
+          <div className={cn("animate-pop card-soft relative px-10 py-8 text-center", dismissing && "animate-fade-out")}>
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); dismiss(); }}
+              aria-label="Fechar comemoração"
+              className="absolute right-2 top-2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X className="size-4" />
+            </button>
             <Award className="mx-auto size-10 text-terracotta" />
             <p className="mt-3 font-display text-2xl">{party === 1 ? "Primeira aula!" : `${party} aulas!`}</p>
             <p className="mt-1 text-sm text-muted-foreground">Novo selo conquistado. Keep going!</p>
