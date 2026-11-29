@@ -10,33 +10,291 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
+import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminBibliotecaRouteImport } from './routes/_authenticated/admin.biblioteca'
+import { Route as AuthenticatedAdminConfiguracoesRouteImport } from './routes/_authenticated/admin.configuracoes'
+import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppGrammarRouteImport } from './routes/_authenticated/app.grammar'
+import { Route as AuthenticatedAppHomeworkRouteImport } from './routes/_authenticated/app.homework'
+import { Route as AuthenticatedAppJourneyRouteImport } from './routes/_authenticated/app.journey'
+import { Route as AuthenticatedAppPaymentsRouteImport } from './routes/_authenticated/app.payments'
+import { Route as AuthenticatedAppWordsRouteImport } from './routes/_authenticated/app.words'
+import { Route as AuthenticatedAdminAlunosIdRouteImport } from './routes/_authenticated/admin.alunos.$id'
+import { Route as AuthenticatedAdminAlunosIdIndexRouteImport } from './routes/_authenticated/admin.alunos.$id.index'
+import { Route as AuthenticatedAdminAlunosIdGrammarRouteImport } from './routes/_authenticated/admin.alunos.$id.grammar'
+import { Route as AuthenticatedAdminAlunosIdHomeworkRouteImport } from './routes/_authenticated/admin.alunos.$id.homework'
+import { Route as AuthenticatedAdminAlunosIdJourneyRouteImport } from './routes/_authenticated/admin.alunos.$id.journey'
+import { Route as AuthenticatedAdminAlunosIdPaymentsRouteImport } from './routes/_authenticated/admin.alunos.$id.payments'
+import { Route as AuthenticatedAdminAlunosIdWordsRouteImport } from './routes/_authenticated/admin.alunos.$id.words'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminBibliotecaRoute =
+  AuthenticatedAdminBibliotecaRouteImport.update({
+    id: '/biblioteca',
+    path: '/biblioteca',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminConfiguracoesRoute =
+  AuthenticatedAdminConfiguracoesRouteImport.update({
+    id: '/configuracoes',
+    path: '/configuracoes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppGrammarRoute = AuthenticatedAppGrammarRouteImport.update({
+  id: '/grammar',
+  path: '/grammar',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppHomeworkRoute =
+  AuthenticatedAppHomeworkRouteImport.update({
+    id: '/homework',
+    path: '/homework',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppJourneyRoute = AuthenticatedAppJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppPaymentsRoute =
+  AuthenticatedAppPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppWordsRoute = AuthenticatedAppWordsRouteImport.update({
+  id: '/words',
+  path: '/words',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAdminAlunosIdRoute =
+  AuthenticatedAdminAlunosIdRouteImport.update({
+    id: '/alunos/$id',
+    path: '/alunos/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdIndexRoute =
+  AuthenticatedAdminAlunosIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdGrammarRoute =
+  AuthenticatedAdminAlunosIdGrammarRouteImport.update({
+    id: '/grammar',
+    path: '/grammar',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdHomeworkRoute =
+  AuthenticatedAdminAlunosIdHomeworkRouteImport.update({
+    id: '/homework',
+    path: '/homework',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdJourneyRoute =
+  AuthenticatedAdminAlunosIdJourneyRouteImport.update({
+    id: '/journey',
+    path: '/journey',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdPaymentsRoute =
+  AuthenticatedAdminAlunosIdPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
+const AuthenticatedAdminAlunosIdWordsRoute =
+  AuthenticatedAdminAlunosIdWordsRouteImport.update({
+    id: '/words',
+    path: '/words',
+    getParentRoute: () => AuthenticatedAdminAlunosIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/app': typeof AuthenticatedAppRouteWithChildren
+  '/inicio': typeof AuthenticatedInicioRoute
+  '/admin/biblioteca': typeof AuthenticatedAdminBibliotecaRoute
+  '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/app/grammar': typeof AuthenticatedAppGrammarRoute
+  '/app/homework': typeof AuthenticatedAppHomeworkRoute
+  '/app/journey': typeof AuthenticatedAppJourneyRoute
+  '/app/payments': typeof AuthenticatedAppPaymentsRoute
+  '/app/words': typeof AuthenticatedAppWordsRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/app/': typeof AuthenticatedAppIndexRoute
+  '/admin/alunos/$id': typeof AuthenticatedAdminAlunosIdRouteWithChildren
+  '/admin/alunos/$id/grammar': typeof AuthenticatedAdminAlunosIdGrammarRoute
+  '/admin/alunos/$id/homework': typeof AuthenticatedAdminAlunosIdHomeworkRoute
+  '/admin/alunos/$id/journey': typeof AuthenticatedAdminAlunosIdJourneyRoute
+  '/admin/alunos/$id/payments': typeof AuthenticatedAdminAlunosIdPaymentsRoute
+  '/admin/alunos/$id/words': typeof AuthenticatedAdminAlunosIdWordsRoute
+  '/admin/alunos/$id/': typeof AuthenticatedAdminAlunosIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/inicio': typeof AuthenticatedInicioRoute
+  '/admin/biblioteca': typeof AuthenticatedAdminBibliotecaRoute
+  '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/app/grammar': typeof AuthenticatedAppGrammarRoute
+  '/app/homework': typeof AuthenticatedAppHomeworkRoute
+  '/app/journey': typeof AuthenticatedAppJourneyRoute
+  '/app/payments': typeof AuthenticatedAppPaymentsRoute
+  '/app/words': typeof AuthenticatedAppWordsRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/app': typeof AuthenticatedAppIndexRoute
+  '/admin/alunos/$id/grammar': typeof AuthenticatedAdminAlunosIdGrammarRoute
+  '/admin/alunos/$id/homework': typeof AuthenticatedAdminAlunosIdHomeworkRoute
+  '/admin/alunos/$id/journey': typeof AuthenticatedAdminAlunosIdJourneyRoute
+  '/admin/alunos/$id/payments': typeof AuthenticatedAdminAlunosIdPaymentsRoute
+  '/admin/alunos/$id/words': typeof AuthenticatedAdminAlunosIdWordsRoute
+  '/admin/alunos/$id': typeof AuthenticatedAdminAlunosIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/admin/biblioteca': typeof AuthenticatedAdminBibliotecaRoute
+  '/_authenticated/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/_authenticated/app/grammar': typeof AuthenticatedAppGrammarRoute
+  '/_authenticated/app/homework': typeof AuthenticatedAppHomeworkRoute
+  '/_authenticated/app/journey': typeof AuthenticatedAppJourneyRoute
+  '/_authenticated/app/payments': typeof AuthenticatedAppPaymentsRoute
+  '/_authenticated/app/words': typeof AuthenticatedAppWordsRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/admin/alunos/$id': typeof AuthenticatedAdminAlunosIdRouteWithChildren
+  '/_authenticated/admin/alunos/$id/grammar': typeof AuthenticatedAdminAlunosIdGrammarRoute
+  '/_authenticated/admin/alunos/$id/homework': typeof AuthenticatedAdminAlunosIdHomeworkRoute
+  '/_authenticated/admin/alunos/$id/journey': typeof AuthenticatedAdminAlunosIdJourneyRoute
+  '/_authenticated/admin/alunos/$id/payments': typeof AuthenticatedAdminAlunosIdPaymentsRoute
+  '/_authenticated/admin/alunos/$id/words': typeof AuthenticatedAdminAlunosIdWordsRoute
+  '/_authenticated/admin/alunos/$id/': typeof AuthenticatedAdminAlunosIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/reset-password'
+    | '/admin'
+    | '/app'
+    | '/inicio'
+    | '/admin/biblioteca'
+    | '/admin/configuracoes'
+    | '/app/grammar'
+    | '/app/homework'
+    | '/app/journey'
+    | '/app/payments'
+    | '/app/words'
+    | '/admin/'
+    | '/app/'
+    | '/admin/alunos/$id'
+    | '/admin/alunos/$id/grammar'
+    | '/admin/alunos/$id/homework'
+    | '/admin/alunos/$id/journey'
+    | '/admin/alunos/$id/payments'
+    | '/admin/alunos/$id/words'
+    | '/admin/alunos/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/reset-password'
+    | '/inicio'
+    | '/admin/biblioteca'
+    | '/admin/configuracoes'
+    | '/app/grammar'
+    | '/app/homework'
+    | '/app/journey'
+    | '/app/payments'
+    | '/app/words'
+    | '/admin'
+    | '/app'
+    | '/admin/alunos/$id/grammar'
+    | '/admin/alunos/$id/homework'
+    | '/admin/alunos/$id/journey'
+    | '/admin/alunos/$id/payments'
+    | '/admin/alunos/$id/words'
+    | '/admin/alunos/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/reset-password'
+    | '/_authenticated/admin'
+    | '/_authenticated/app'
+    | '/_authenticated/inicio'
+    | '/_authenticated/admin/biblioteca'
+    | '/_authenticated/admin/configuracoes'
+    | '/_authenticated/app/grammar'
+    | '/_authenticated/app/homework'
+    | '/_authenticated/app/journey'
+    | '/_authenticated/app/payments'
+    | '/_authenticated/app/words'
+    | '/_authenticated/admin/'
+    | '/_authenticated/app/'
+    | '/_authenticated/admin/alunos/$id'
+    | '/_authenticated/admin/alunos/$id/grammar'
+    | '/_authenticated/admin/alunos/$id/homework'
+    | '/_authenticated/admin/alunos/$id/journey'
+    | '/_authenticated/admin/alunos/$id/payments'
+    | '/_authenticated/admin/alunos/$id/words'
+    | '/_authenticated/admin/alunos/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +306,241 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inicio': {
+      id: '/_authenticated/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof AuthenticatedInicioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/biblioteca': {
+      id: '/_authenticated/admin/biblioteca'
+      path: '/biblioteca'
+      fullPath: '/admin/biblioteca'
+      preLoaderRoute: typeof AuthenticatedAdminBibliotecaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/configuracoes': {
+      id: '/_authenticated/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AuthenticatedAdminConfiguracoesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/app/': {
+      id: '/_authenticated/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/grammar': {
+      id: '/_authenticated/app/grammar'
+      path: '/grammar'
+      fullPath: '/app/grammar'
+      preLoaderRoute: typeof AuthenticatedAppGrammarRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/homework': {
+      id: '/_authenticated/app/homework'
+      path: '/homework'
+      fullPath: '/app/homework'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/journey': {
+      id: '/_authenticated/app/journey'
+      path: '/journey'
+      fullPath: '/app/journey'
+      preLoaderRoute: typeof AuthenticatedAppJourneyRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/payments': {
+      id: '/_authenticated/app/payments'
+      path: '/payments'
+      fullPath: '/app/payments'
+      preLoaderRoute: typeof AuthenticatedAppPaymentsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/words': {
+      id: '/_authenticated/app/words'
+      path: '/words'
+      fullPath: '/app/words'
+      preLoaderRoute: typeof AuthenticatedAppWordsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/admin/alunos/$id': {
+      id: '/_authenticated/admin/alunos/$id'
+      path: '/alunos/$id'
+      fullPath: '/admin/alunos/$id'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/alunos/$id/': {
+      id: '/_authenticated/admin/alunos/$id/'
+      path: '/'
+      fullPath: '/admin/alunos/$id/'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
+    '/_authenticated/admin/alunos/$id/grammar': {
+      id: '/_authenticated/admin/alunos/$id/grammar'
+      path: '/grammar'
+      fullPath: '/admin/alunos/$id/grammar'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdGrammarRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
+    '/_authenticated/admin/alunos/$id/homework': {
+      id: '/_authenticated/admin/alunos/$id/homework'
+      path: '/homework'
+      fullPath: '/admin/alunos/$id/homework'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdHomeworkRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
+    '/_authenticated/admin/alunos/$id/journey': {
+      id: '/_authenticated/admin/alunos/$id/journey'
+      path: '/journey'
+      fullPath: '/admin/alunos/$id/journey'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdJourneyRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
+    '/_authenticated/admin/alunos/$id/payments': {
+      id: '/_authenticated/admin/alunos/$id/payments'
+      path: '/payments'
+      fullPath: '/admin/alunos/$id/payments'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdPaymentsRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
+    '/_authenticated/admin/alunos/$id/words': {
+      id: '/_authenticated/admin/alunos/$id/words'
+      path: '/words'
+      fullPath: '/admin/alunos/$id/words'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosIdWordsRouteImport
+      parentRoute: typeof AuthenticatedAdminAlunosIdRoute
+    }
   }
 }
 
+interface AuthenticatedAdminAlunosIdRouteChildren {
+  AuthenticatedAdminAlunosIdGrammarRoute: typeof AuthenticatedAdminAlunosIdGrammarRoute
+  AuthenticatedAdminAlunosIdHomeworkRoute: typeof AuthenticatedAdminAlunosIdHomeworkRoute
+  AuthenticatedAdminAlunosIdJourneyRoute: typeof AuthenticatedAdminAlunosIdJourneyRoute
+  AuthenticatedAdminAlunosIdPaymentsRoute: typeof AuthenticatedAdminAlunosIdPaymentsRoute
+  AuthenticatedAdminAlunosIdWordsRoute: typeof AuthenticatedAdminAlunosIdWordsRoute
+  AuthenticatedAdminAlunosIdIndexRoute: typeof AuthenticatedAdminAlunosIdIndexRoute
+}
+
+const AuthenticatedAdminAlunosIdRouteChildren: AuthenticatedAdminAlunosIdRouteChildren =
+  {
+    AuthenticatedAdminAlunosIdGrammarRoute:
+      AuthenticatedAdminAlunosIdGrammarRoute,
+    AuthenticatedAdminAlunosIdHomeworkRoute:
+      AuthenticatedAdminAlunosIdHomeworkRoute,
+    AuthenticatedAdminAlunosIdJourneyRoute:
+      AuthenticatedAdminAlunosIdJourneyRoute,
+    AuthenticatedAdminAlunosIdPaymentsRoute:
+      AuthenticatedAdminAlunosIdPaymentsRoute,
+    AuthenticatedAdminAlunosIdWordsRoute: AuthenticatedAdminAlunosIdWordsRoute,
+    AuthenticatedAdminAlunosIdIndexRoute: AuthenticatedAdminAlunosIdIndexRoute,
+  }
+
+const AuthenticatedAdminAlunosIdRouteWithChildren =
+  AuthenticatedAdminAlunosIdRoute._addFileChildren(
+    AuthenticatedAdminAlunosIdRouteChildren,
+  )
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminBibliotecaRoute: typeof AuthenticatedAdminBibliotecaRoute
+  AuthenticatedAdminConfiguracoesRoute: typeof AuthenticatedAdminConfiguracoesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAlunosIdRoute: typeof AuthenticatedAdminAlunosIdRouteWithChildren
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminBibliotecaRoute: AuthenticatedAdminBibliotecaRoute,
+  AuthenticatedAdminConfiguracoesRoute: AuthenticatedAdminConfiguracoesRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAlunosIdRoute: AuthenticatedAdminAlunosIdRouteWithChildren,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppGrammarRoute: typeof AuthenticatedAppGrammarRoute
+  AuthenticatedAppHomeworkRoute: typeof AuthenticatedAppHomeworkRoute
+  AuthenticatedAppJourneyRoute: typeof AuthenticatedAppJourneyRoute
+  AuthenticatedAppPaymentsRoute: typeof AuthenticatedAppPaymentsRoute
+  AuthenticatedAppWordsRoute: typeof AuthenticatedAppWordsRoute
+  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+}
+
+const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppGrammarRoute: AuthenticatedAppGrammarRoute,
+  AuthenticatedAppHomeworkRoute: AuthenticatedAppHomeworkRoute,
+  AuthenticatedAppJourneyRoute: AuthenticatedAppJourneyRoute,
+  AuthenticatedAppPaymentsRoute: AuthenticatedAppPaymentsRoute,
+  AuthenticatedAppWordsRoute: AuthenticatedAppWordsRoute,
+  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+}
+
+const AuthenticatedAppRouteWithChildren =
+  AuthenticatedAppRoute._addFileChildren(AuthenticatedAppRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
+  AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
+  AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
