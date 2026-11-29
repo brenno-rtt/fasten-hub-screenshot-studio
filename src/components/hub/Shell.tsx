@@ -32,8 +32,7 @@ export function Shell({ nav, children, footer }: { nav: NavItem[]; children: Rea
             ) : (
               <Link
                 key={n.to}
-                to={n.to as "/"}
-                params={n.params as never}
+                {...({ to: n.to, params: n.params } as { to: "/" })}
                 activeOptions={{ exact: n.exact ?? false }}
                 className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground data-[status=active]:bg-sidebar-accent data-[status=active]:font-medium data-[status=active]:text-foreground"
               >
@@ -59,8 +58,7 @@ export function Shell({ nav, children, footer }: { nav: NavItem[]; children: Rea
         {nav.filter((n) => !n.soon).map((n) => (
           <Link
             key={n.to}
-            to={n.to as "/"}
-            params={n.params as never}
+            {...({ to: n.to, params: n.params } as { to: "/" })}
             activeOptions={{ exact: n.exact ?? false }}
             className="flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[10px] text-muted-foreground data-[status=active]:text-primary"
           >

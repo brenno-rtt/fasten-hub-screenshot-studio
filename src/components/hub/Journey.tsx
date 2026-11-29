@@ -113,6 +113,7 @@ function Rewards({ given, streak, celebrate, studentId }: { given: number; strea
       const t = setTimeout(() => setParty(null), 3200);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [celebrate, reached.length, studentId]);
 
   return (
@@ -191,7 +192,7 @@ function MaterialLinks({ items }: { items: Material[] }) {
   );
 }
 
-function WeekView({ start, lessons, typeName, matsBy, onEdit }: { start: Date; lessons: Lesson[]; typeName: (id: string | null) => string; matsBy: Map<string, Material[]>; onEdit?: (l: Lesson) => void }) {
+function WeekView({ start, lessons, typeName, matsBy, onEdit }: { start: Date; lessons: Lesson[]; typeName: (id: string | null) => string; matsBy: Map<string, Material[]>; onEdit?: ((l: Lesson) => void) | undefined }) {
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
   const keys = new Set(days.map(toISODate));
   const wl = lessons.filter((l) => keys.has(l.lesson_date));
@@ -240,7 +241,7 @@ function WeekView({ start, lessons, typeName, matsBy, onEdit }: { start: Date; l
 
 const dot: Record<LessonStatus, string> = { agendada: "bg-muted-foreground/40", dada: "bg-success", falta: "bg-primary", remarcada: "bg-terracotta" };
 
-function MonthView({ anchor, lessons, typeName, onEdit }: { anchor: Date; lessons: Lesson[]; typeName: (id: string | null) => string; onEdit?: (l: Lesson) => void }) {
+function MonthView({ anchor, lessons, typeName, onEdit }: { anchor: Date; lessons: Lesson[]; typeName: (id: string | null) => string; onEdit?: ((l: Lesson) => void) | undefined }) {
   const y = anchor.getFullYear(), m = anchor.getMonth();
   const first = new Date(y, m, 1);
   const gridStart = startOfWeek(first);

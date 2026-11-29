@@ -33,18 +33,18 @@ function ResetPassword() {
     const { data } = supabase.auth.onAuthStateChange((_e, session) => {
       if (session) setReady(true);
     });
-    supabase.auth.getSession().then(({ data: d }) => d.session && setReady(true));
+    void supabase.auth.getSession().then(({ data: d }) => { if (d.session) setReady(true); });
     return () => data.subscription.unsubscribe();
   }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (pw.length < 8) return toast.error("A senha precisa ter pelo menos 8 caracteres.");
-    if (pw !== pw2) return toast.error("As senhas não coincidem.");
+    if (pw.length < 8) { toast.error("A senha precisa ter pelo menos 8 caracteres."); return; }
+    if (pw !== pw2) { toast.error("As senhas não coincidem."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: pw });
     setBusy(false);
-    if (error) return toast.error("Não foi possível salvar a senha. Peça um novo link.");
+    if (error) { toast.error("Não foi possível salvar a senha. Peça um novo link."); return; }
     toast.success("Senha definida!");
     navigate({ to: "/inicio", replace: true });
   }

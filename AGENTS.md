@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Roles live in public.user_roles checked via has_role(); students resolve via current_student_id(). Why: RLS without recursion.
+- Students may only write via set_homework_done RPC and word_progress rows. Why: spec says students edit nothing else.
+- Files go in private bucket `files` under `<student_id>/...` (grammar attachments under `grammar/`), opened by signed URL. Why: per-student isolation.
+- Hub sections are shared components in src/components/hub reading HubProvider {studentId, editable}; student routes /app/*, teacher view /admin/alunos/$id/*. Why: one UI, edit mode for the teacher.
+- Business rules (streak, milestones, overdue, flashcard weighting) live in src/lib/hub-rules.ts with tests in src/test/hub-rules.test.ts.
+- Student invites run in the inviteStudent server function (service role, admin-checked).

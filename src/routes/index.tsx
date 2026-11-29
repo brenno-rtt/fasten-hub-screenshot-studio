@@ -29,8 +29,8 @@ function LoginPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/inicio", replace: true });
+    void supabase.auth.getUser().then(({ data }) => {
+      if (data.user) void navigate({ to: "/inicio", replace: true });
     });
   }, [navigate]);
 
@@ -40,14 +40,20 @@ function LoginPage() {
     if (mode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) return toast.error("E-mail ou senha incorretos.");
-      navigate({ to: "/inicio", replace: true });
+      if (error) {
+        toast.error("E-mail ou senha incorretos.");
+        return;
+      }
+      void navigate({ to: "/inicio", replace: true });
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       setBusy(false);
-      if (error) return toast.error("Não foi possível enviar o e-mail agora.");
+      if (error) {
+        toast.error("Não foi possível enviar o e-mail agora.");
+        return;
+      }
       toast.success("Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha.");
       setMode("login");
     }
