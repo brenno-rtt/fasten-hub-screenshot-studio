@@ -143,3 +143,9 @@ export function formatDateBR(iso: string): string {
 export function formatBRL(v: number): string {
   return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
+
+export type RoadmapStatus = "not_started" | "in_progress" | "completed" | "review";
+/** Roadmap progress: share of stages marked "completed", rounded to whole percent. */
+export function roadmapPercent(completed: number, total: number): number {
+  return total > 0 ? Math.round((Math.min(completed, total) / total) * 100) : 0;
+}

@@ -317,6 +317,64 @@ export type Database = {
         }
         Relationships: []
       }
+      roadmap_progress: {
+        Row: {
+          done: boolean
+          item_key: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          done?: boolean
+          item_key: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          done?: boolean
+          item_key?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_progress_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roadmap_stage_status: {
+        Row: {
+          stage_key: string
+          status: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          stage_key: string
+          status?: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          stage_key?: string
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_stage_status_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_grammar_levels: {
         Row: {
           level: string
@@ -493,6 +551,14 @@ export type Database = {
       }
       set_homework_done: {
         Args: { _done: boolean; _id: string }
+        Returns: undefined
+      }
+      set_roadmap_item: {
+        Args: { _done: boolean; _item_key: string; _student_id: string }
+        Returns: undefined
+      }
+      set_roadmap_stage: {
+        Args: { _stage_key: string; _status: string; _student_id: string }
         Returns: undefined
       }
     }

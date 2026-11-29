@@ -21,6 +21,7 @@ import {
 import { useHub } from "./context";
 import { check, useAction } from "./actions";
 import { PageHeader, ProgressBar, StatusPill } from "./ui";
+import { Roadmap } from "./Roadmap";
 
 type View = "semana" | "mes" | "ano";
 
@@ -90,6 +91,8 @@ export function Journey() {
         {view === "mes" && <MonthView anchor={anchor} lessons={lessons} typeName={typeName} onEdit={editable ? setEditing : undefined} />}
         {view === "ano" && <YearView year={anchor.getFullYear()} lessons={lessons} />}
       </div>
+
+      <Roadmap />
 
       {editable && editing && <LessonEditor lesson={editing} materials={matsBy.get(editing.id) ?? []} onClose={() => setEditing(null)} />}
       {editable && genOpen && <GenerateDialog onClose={() => setGenOpen(false)} />}

@@ -62,3 +62,11 @@ describe("flashcards", () => {
     expect(deck.filter((w) => w.id === "a").length).toBeGreaterThan(deck.filter((w) => w.id === "b").length);
   });
 });
+
+import { roadmapPercent } from "@/lib/hub-rules";
+describe("roadmapPercent", () => {
+  it("counts completed stages out of all stages", () => {
+    expect(roadmapPercent(3, 11)).toBe(27);
+    expect(roadmapPercent(0, 0)).toBe(0);
+  });
+});

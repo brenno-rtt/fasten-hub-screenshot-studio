@@ -36,3 +36,4 @@ use the editor.
 - Hub sections are shared components in src/components/hub reading HubProvider {studentId, editable}; student routes /app/*, teacher view /admin/alunos/$id/*. Why: one UI, edit mode for the teacher.
 - Business rules (streak, milestones, overdue, flashcard weighting) live in src/lib/hub-rules.ts with tests in src/test/hub-rules.test.ts.
 - Student invites run in the inviteStudent server function (service role, admin-checked).
+- The A2+→B1 roadmap content lives in src/lib/roadmap-a2-b1.ts (from the teacher's Google Doc); progress in roadmap_progress/roadmap_stage_status, written by both teacher and student only via set_roadmap_item/set_roadmap_stage RPCs. Why: shared control; item keys are stored, so never renumber them.
