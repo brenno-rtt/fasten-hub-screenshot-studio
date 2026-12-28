@@ -6,9 +6,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { ROADMAP_A2_B1, ROADMAP_TITLE, type RoadmapStage } from "@/lib/roadmap-a2-b1";
-import { roadmapPercent, type RoadmapStatus } from "@/lib/hub-rules";
+import { grammarQuery, roadmapGrammarOverridesQuery, roadmapGrammarQuery, studentQuery, type GrammarReview } from "@/lib/hub-data";
+import { mergeGrammarItems, roadmapPercent, type GrammarDisplayItem, type RoadmapStatus } from "@/lib/hub-rules";
 import { useHub } from "./context";
 import { ProgressBar } from "./ui";
+import { GrammarBlock } from "./RoadmapGrammar";
 import { toast } from "sonner";
 
 const STATUSES: { v: RoadmapStatus; label: string; icon: string; cls: string }[] = [
@@ -19,7 +21,7 @@ const STATUSES: { v: RoadmapStatus; label: string; icon: string; cls: string }[]
 ];
 
 export function Roadmap() {
-  const { studentId } = useHub();
+  const { studentId, editable } = useHub();
   const qc = useQueryClient();
   const items = useQuery({
     queryKey: ["roadmap_items", studentId],
@@ -37,6 +39,12 @@ export function Roadmap() {
       return new Map(r.data.map((x) => [x.stage_key, x.status as RoadmapStatus]));
     },
   });
+  const grammarItems = useQuery(roadmapGrammarQuery());
+  const grammarOverrides = useQuery(roadmapGrammarOverridesQuery(studentId));
+  const grammarReviews = useQuery(grammarQuery());
+  const student = useQuery(studentQuery(studentId));
+  const grammar = mergeGrammarItems(grammarItems.data ?? [], grammarOverrides.data ?? []);
+
   const done = items.data ?? new Set<string>();
   const status = stages.data ?? new Map<string, RoadmapStatus>();
 
@@ -77,7 +85,19 @@ export function Roadmap() {
 
       <Accordion type="multiple" className="mt-4 space-y-3">
         {ROADMAP_A2_B1.map((s) => (
-          <StageCard key={s.key} s={s} done={done} status={status.get(s.key) ?? "not_started"} onToggle={toggle} onStatus={setStatus} />
+          <StageCard
+            key={s.key}
+            s={s}
+            done={done}
+            status={status.get(s.key) ?? "not_started"}
+            grammar={grammar.filter((g) => g.stageKey === s.key)}
+            reviews={grammarReviews.data ?? []}
+            studentLevel={student.data?.level ?? ""}
+            studentId={studentId}
+            editable={editable}
+            onToggle={toggle}
+            onStatus={setStatus}
+          />
         ))}
       </Accordion>
 
@@ -89,11 +109,13 @@ export function Roadmap() {
   );
 }
 
-function StageCard({ s, done, status, onToggle, onStatus }: {
+function StageCard({ s, done, status, grammar, reviews, studentLevel, studentId, editable, onToggle, onStatus }: {
   s: RoadmapStage; done: Set<string>; status: RoadmapStatus;
+  grammar: GrammarDisplayItem[]; reviews: GrammarReview[]; studentLevel: string; studentId: string; editable: boolean;
   onToggle: (k: string, v: boolean) => void; onStatus: (stage: string, v: RoadmapStatus) => void;
 }) {
-  const all = s.sections.flatMap((x) => x.items);
+  const staticSections = s.sections.filter((section) => section.title !== "Grammar");
+  const all = [...staticSections.flatMap((x) => x.items), ...grammar];
   const n = all.filter((i) => done.has(i.key)).length;
   const st = STATUSES.find((x) => x.v === status)!;
   const [showWhy, setShowWhy] = useState(false);
@@ -126,7 +148,7 @@ function StageCard({ s, done, status, onToggle, onStatus }: {
         )}
         {s.notes.length > 0 && s.key === "final" && <p className="mb-4 text-sm text-muted-foreground">{s.notes.join(" ")}</p>}
         <div className="grid gap-5 sm:grid-cols-2">
-          {s.sections.map((sec) => (
+          {staticSections.map((sec) => (
             <div key={sec.title}>
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{sec.title}</p>
               <ul className="space-y-2">
@@ -141,6 +163,16 @@ function StageCard({ s, done, status, onToggle, onStatus }: {
               </ul>
             </div>
           ))}
+          <GrammarBlock
+            stageKey={s.key}
+            studentId={studentId}
+            studentLevel={studentLevel}
+            editable={editable}
+            items={grammar}
+            reviews={reviews}
+            done={done}
+            onToggle={onToggle}
+          />
         </div>
         {(s.why || (s.notes.length > 0 && s.key !== "final")) && (
           <div className="mt-5 rounded-lg bg-terracotta-soft/50 p-4 text-sm">

@@ -7,6 +7,9 @@ import {
   paymentStatus,
   reachedMilestones,
   weeklyStreak,
+  homeworkMonthRows,
+  mergeGrammarItems,
+  roadmapPercent,
 } from "@/lib/hub-rules";
 
 const today = new Date(2026, 10, 25); // Wed 25 Nov 2026
@@ -63,7 +66,25 @@ describe("flashcards", () => {
   });
 });
 
-import { roadmapPercent } from "@/lib/hub-rules";
+describe("Grammar da trilha", () => {
+  it("usa a personalização sem alterar o padrão nem a chave do progresso", () => {
+    const items = [{ item_key: "s1.g0", stage_key: "s1", text: "Present Simple", grammar_review_id: "review-a", position: 0 }];
+    const personalized = mergeGrammarItems(items, [{ item_key: "s1.g0", text: "Present Simple — revisão", grammar_review_id: "review-b" }]);
+    expect(personalized[0]).toMatchObject({ key: "s1.g0", text: "Present Simple — revisão", grammarReviewId: "review-b", customized: true });
+    expect(mergeGrammarItems(items, [])[0]).toMatchObject({ key: "s1.g0", text: "Present Simple", grammarReviewId: "review-a", customized: false });
+  });
+});
+
+describe("Homework por mês", () => {
+  it("agrupa pela data de envio, não pela data da aula", () => {
+    const rows = [
+      { id: "a", sent_date: "2027-02-03", lesson_date: "2027-01-20", done: false },
+      { id: "b", sent_date: "2027-01-28", lesson_date: "2027-02-01", done: false },
+    ];
+    expect(homeworkMonthRows(rows, 2027, 2).map((row) => row.id)).toEqual(["a"]);
+  });
+});
+
 describe("roadmapPercent", () => {
   it("counts completed stages out of all stages", () => {
     expect(roadmapPercent(3, 11)).toBe(27);

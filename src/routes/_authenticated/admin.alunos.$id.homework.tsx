@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeworkSection } from "@/components/hub/HomeworkSection";
+import { homeworkSearchSchema } from "@/lib/hub-search";
 
 export const Route = createFileRoute("/_authenticated/admin/alunos/$id/homework")({
   head: () => ({
@@ -12,5 +13,12 @@ export const Route = createFileRoute("/_authenticated/admin/alunos/$id/homework"
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: HomeworkSection,
+  validateSearch: homeworkSearchSchema,
+  component: AdminHomeworkPage,
 });
+
+function AdminHomeworkPage() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return <HomeworkSection search={search} onSearchChange={(next) => { void navigate({ to: ".", search: next }); }} />;
+}

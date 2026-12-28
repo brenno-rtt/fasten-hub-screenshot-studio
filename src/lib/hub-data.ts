@@ -14,6 +14,8 @@ export type WordProgress = T["word_progress"]["Row"];
 export type GrammarReview = T["grammar_reviews"]["Row"];
 export type Payment = T["payments"]["Row"];
 export type Contract = T["contracts"]["Row"];
+export type RoadmapGrammarItem = T["roadmap_grammar_items"]["Row"];
+export type RoadmapGrammarOverride = T["roadmap_grammar_overrides"]["Row"];
 
 function must<D>(r: { data: D | null; error: { message: string } | null }): D {
   if (r.error) throw new Error(r.error.message);
@@ -55,7 +57,7 @@ export const materialsQuery = (studentId: string) =>
 export const homeworkQuery = (studentId: string) =>
   queryOptions({
     queryKey: ["homework", studentId],
-    queryFn: async () => must(await supabase.from("homework").select("*").eq("student_id", studentId).order("due_date", { ascending: false })),
+    queryFn: async () => must(await supabase.from("homework").select("*").eq("student_id", studentId).order("sent_date", { ascending: false }).order("due_date", { ascending: false })),
   });
 
 export const wordsQuery = (studentId: string) =>
@@ -81,6 +83,18 @@ export const grammarLevelsQuery = (studentId: string) =>
     queryKey: ["grammar_levels", studentId],
     queryFn: async () =>
       must(await supabase.from("student_grammar_levels").select("level").eq("student_id", studentId)).map((r) => r.level),
+  });
+
+export const roadmapGrammarQuery = () =>
+  queryOptions({
+    queryKey: ["roadmap_grammar"],
+    queryFn: async () => must(await supabase.from("roadmap_grammar_items").select("*").order("stage_key").order("position")),
+  });
+
+export const roadmapGrammarOverridesQuery = (studentId: string) =>
+  queryOptions({
+    queryKey: ["roadmap_grammar_overrides", studentId],
+    queryFn: async () => must(await supabase.from("roadmap_grammar_overrides").select("*").eq("student_id", studentId)),
   });
 
 export const paymentsQuery = (studentId: string) =>

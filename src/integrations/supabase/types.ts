@@ -105,6 +105,7 @@ export type Database = {
           due_date: string
           id: string
           lesson_date: string
+          sent_date: string
           student_id: string
           title: string
         }
@@ -117,6 +118,7 @@ export type Database = {
           due_date: string
           id?: string
           lesson_date: string
+          sent_date?: string
           student_id: string
           title: string
         }
@@ -128,6 +130,7 @@ export type Database = {
           due_date?: string
           id?: string
           lesson_date?: string
+          sent_date?: string
           student_id?: string
           title?: string
         }
@@ -324,6 +327,95 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      roadmap_grammar_items: {
+        Row: {
+          created_at: string
+          grammar_review_id: string | null
+          item_key: string
+          position: number
+          stage_key: string
+          text: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          grammar_review_id?: string | null
+          item_key: string
+          position?: number
+          stage_key: string
+          text: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          grammar_review_id?: string | null
+          item_key?: string
+          position?: number
+          stage_key?: string
+          text?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_grammar_items_grammar_review_id_fkey"
+            columns: ["grammar_review_id"]
+            isOneToOne: false
+            referencedRelation: "grammar_reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roadmap_grammar_overrides: {
+        Row: {
+          created_at: string
+          grammar_review_id: string | null
+          item_key: string
+          student_id: string
+          text: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          grammar_review_id?: string | null
+          item_key: string
+          student_id: string
+          text: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          grammar_review_id?: string | null
+          item_key?: string
+          student_id?: string
+          text?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_grammar_overrides_grammar_review_id_fkey"
+            columns: ["grammar_review_id"]
+            isOneToOne: false
+            referencedRelation: "grammar_reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roadmap_grammar_overrides_item_key_fkey"
+            columns: ["item_key"]
+            isOneToOne: false
+            referencedRelation: "roadmap_grammar_items"
+            referencedColumns: ["item_key"]
+          },
+          {
+            foreignKeyName: "roadmap_grammar_overrides_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       roadmap_progress: {
         Row: {

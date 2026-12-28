@@ -149,3 +149,50 @@ export type RoadmapStatus = "not_started" | "in_progress" | "completed" | "revie
 export function roadmapPercent(completed: number, total: number): number {
   return total > 0 ? Math.round((Math.min(completed, total) / total) * 100) : 0;
 }
+
+
+export type GrammarItemRule = {
+  item_key: string;
+  stage_key: string;
+  text: string;
+  grammar_review_id: string | null;
+  position: number;
+};
+export type GrammarOverrideRule = {
+  item_key: string;
+  text: string;
+  grammar_review_id: string | null;
+};
+export type GrammarDisplayItem = {
+  key: string;
+  stageKey: string;
+  text: string;
+  grammarReviewId: string | null;
+  position: number;
+  customized: boolean;
+};
+
+/** A student's override replaces text/link, never the stable item key used by progress. */
+export function mergeGrammarItems(items: GrammarItemRule[], overrides: GrammarOverrideRule[]): GrammarDisplayItem[] {
+  const byKey = new Map(overrides.map((o) => [o.item_key, o]));
+  return items.map((item) => {
+    const override = byKey.get(item.item_key);
+    return {
+      key: item.item_key,
+      stageKey: item.stage_key,
+      text: override?.text ?? item.text,
+      grammarReviewId: override ? override.grammar_review_id : item.grammar_review_id,
+      position: item.position,
+      customized: Boolean(override),
+    };
+  });
+}
+
+export function homeworkMonthKey(h: { sent_date: string }): string {
+  return h.sent_date.slice(0, 7);
+}
+
+export function homeworkMonthRows<T extends { sent_date: string }>(rows: T[], year: number, month: number): T[] {
+  const prefix = `${year}-${String(month).padStart(2, "0")}`;
+  return rows.filter((row) => homeworkMonthKey(row) === prefix);
+}
