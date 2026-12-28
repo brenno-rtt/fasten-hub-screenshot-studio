@@ -26,6 +26,7 @@ export type Database = {
           student_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -70,6 +71,7 @@ export type Database = {
           title: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -106,6 +108,7 @@ export type Database = {
           student_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doc_url?: string | null
@@ -148,6 +151,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_path?: string | null
@@ -189,6 +193,7 @@ export type Database = {
           name: string
           position: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -212,6 +217,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lesson_status"]
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -262,6 +268,7 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -303,6 +310,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -324,6 +332,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           done?: boolean
           item_key: string
@@ -353,6 +362,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           stage_key: string
           status?: string
@@ -380,6 +390,7 @@ export type Database = {
           level: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           level: string
           student_id: string
@@ -406,9 +417,10 @@ export type Database = {
           full_name: string
           id: string
           level: string
-          schedule: Json
+          schedule: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -416,7 +428,7 @@ export type Database = {
           full_name: string
           id?: string
           level?: string
-          schedule?: Json
+          schedule?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
@@ -426,7 +438,7 @@ export type Database = {
           full_name?: string
           id?: string
           level?: string
-          schedule?: Json
+          schedule?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: []
@@ -437,6 +449,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -458,6 +471,7 @@ export type Database = {
           unknown_count: number
           word_id: string
         }
+        ComputedFields: never
         Insert: {
           known_count?: number
           last_reviewed?: string | null
@@ -501,6 +515,7 @@ export type Database = {
           translation: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -541,7 +556,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_student_id: { Args: never; Returns: string }
+      current_student_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
